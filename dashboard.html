@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RuralCare Connect</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .dashboard-bg {
+            background: linear-gradient(135deg, rgba(56, 182, 255, 0.05) 0%, rgba(54, 144, 240, 0.1) 100%);
+        }
+        .nav-link.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <i data-feather="heart" class="text-blue-500 mr-2"></i>
+                    <span class="text-xl font-bold text-blue-600">RuralCare Connect</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-gray-700"></span>
+                    <button onclick="logout()" class="text-blue-600 hover:text-blue-700 font-medium">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-md">
+            <div class="p-6">
+                <nav class="space-y-2">
+                    <a href="#dashboard" class="nav-link active block py-2 px-4 rounded-lg text-gray-700 hover:bg-blue-100 transition">
+                        <i data-feather="home" class="w-5 h-5 inline mr-3"></i> Dashboard
+                    </a>
+                    <a href="#appointments" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-blue-100 transition">
+                        <i data-feather="calendar" class="w-5 h-5 inline mr-3"></i> Appointments
+                    </a>
+                    <a href="#doctors" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-blue-100 transition">
+                        <i data-feather="user-plus" class="w-5 h-5 inline mr-3"></i> Find Doctors
+                    </a>
+                    <a href="#profile" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-blue-100 transition">
+                        <i data-feather="user" class="w-5 h-5 inline mr-3"></i> Profile
+                    </a>
+                    <a href="#medical-history" class="nav-link block py-2 px-4 rounded-lg text-gray-700 hover:bg-blue-100 transition">
+                        <i data-feather="file-text" class="w-5 h-5 inline mr-3"></i> Medical History
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 dashboard-bg p-8">
+            <div id="dashboard-content">
+                <h1 class="text-3xl font-bold text-gray-800 mb-8">Welcome to Your Dashboard</h1>
+                
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm" data-aos="fade-up">
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i data-feather="calendar" class="text-blue-600 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800" id="upcomingAppointments">0</h3>
+                                <p class="text-gray-600">Upcoming Appointments</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center">
+                            <div class="bg-green-100 p-3 rounded-full mr-4">
+                                <i data-feather="check-circle" class="text-green-600 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800" id="completedAppointments">0</h3>
+                                <p class="text-gray-600">Completed Visits</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center">
+                            <div class="bg-orange-100 p-3 rounded-full mr-4">
+                                <i data-feather="clock" class="text-orange-600 w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800" id="pendingAppointments">0</h3>
+                                <p class="text-gray-600">Pending Requests</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8" data-aos="fade-up">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Upcoming Appointments</h2>
+                    <div id="appointmentsList" class="space-y-4">
+                        <div class="text-center py-8 text-gray-500">
+                            <i data-feather="calendar" class="w-12 h-12 mx-auto mb-4"></i>
+                            <p>No upcoming appointments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-xl shadow-sm" data-aos="fade-up">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Book New Appointment</h3>
+                        <p class="text-gray-600 mb-4">Schedule a consultation with our specialist doctors</p>
+                        <a href="#doctors" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition inline-block">
+                            Find Doctors
+                        </a>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">Medical Records</h3>
+                        <p class="text-gray-600 mb-4">Access your complete medical history and reports</p>
+                        <a href="#medical-history" class="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition inline-block">
+                            View History
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+        
+        // Check authentication
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = 'login.html';
+        }
+        
+        // Load patient data
+        async function loadPatientData() {
+            try {
+                const response = await fetch('/api/patients/profile', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const patient = await response.json();
+                    document.getElementById('userName').textContent = patient.name;
+                    loadAppointments(patient._id);
+                } else {
+                    localStorage.removeItem('token');
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Error loading patient data:', error);
+            }
+        }
+        
+        // Load appointments
+        async function loadAppointments(patientId) {
+            try {
+                const response = await fetch(`/api/appointments/patient/${patientId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const appointments = await response.json();
+                    updateAppointmentStats(appointments);
+                    displayUpcomingAppointments(appointments);
+                }
+            } catch (error) {
+                console.error('Error loading appointments:', error);
+            }
+        }
+        
+        function updateAppointmentStats(appointments) {
+            const upcoming = appointments.filter(a => a.status === 'confirmed').length;
+            const completed = appointments.filter(a => a.status === 'completed').length;
+            const pending = appointments.filter(a => a.status === 'pending').length;
+            
+            document.getElementById('upcomingAppointments').textContent = upcoming;
+            document.getElementById('completedAppointments').textContent = completed;
+            document.getElementById('pendingAppointments').textContent = pending;
+        }
+        
+        function displayUpcomingAppointments(appointments) {
+            const container = document.getElementById('appointmentsList');
+            const upcoming = appointments.filter(a => a.status === 'confirmed').slice(0, 3);
+            
+            if (upcoming.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <i data-feather="calendar" class="w-12 h-12 mx-auto mb-4"></i>
+                        <p>No upcoming appointments</p>
+                    </div>
+                `;
+                feather.replace();
+                return;
+            }
+            
+            container.innerHTML = upcoming.map(appointment => `
+                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                    <div class="flex items-center">
+                        <img src="${appointment.doctor.image}" alt="${appointment.doctor.name}" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Dr. ${appointment.doctor.name}</h4>
+                            <p class="text-gray-600">${appointment.doctor.specialty}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-semibold text-gray-800">${new Date(appointment.date).toLocaleDateString()}</p>
+                        <p class="text-gray-600">${appointment.time}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = 'index.html';
+        }
+        
+        // Initialize dashboard
+        loadPatientData();
+        
+        // Handle navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                // Implement section switching here
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuralCare Connect | Telemedicine for Nabha</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(56, 182, 255, 0.8) 0%, rgba(54, 144, 240, 0.9) 100%);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .doctor-card:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-10">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <i data-feather="heart" class="text-blue-500 mr-2"></i>
+                    <span class="text-xl font-bold text-blue-600">RuralCare Connect</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-blue-600 font-medium">Home</a>
+                    <a href="#services" class="text-gray-600 hover:text-blue-600 transition">Services</a>
+                    <a href="#doctors" class="text-gray-600 hover:text-blue-600 transition">Doctors</a>
+                    <a href="#about" class="text-gray-600 hover:text-blue-600 transition">About</a>
+                    <a href="#contact" class="text-gray-600 hover:text-blue-600 transition">Contact</a>
+                    <a href="login.html" class="text-gray-600 hover:text-blue-600 transition">Login</a>
+                </div>
+                <button class="md:hidden focus:outline-none">
+                    <i data-feather="menu" class="text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white pt-32 pb-20" id="vanta-globe">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Bridging Healthcare Gaps in Rural Nabha</h1>
+                    <p class="text-xl mb-8">Connecting rural communities with specialized healthcare through telemedicine technology.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button onclick="window.location.href='register.html'" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-medium hover:bg-blue-50 transition">Book Consultation</button>
+                        <button class="border-2 border-white text-white px-6 py-3 rounded-lg font-medium hover:bg-white hover:text-blue-600 transition">Learn More</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <img src="http://static.photos/medical/640x360/1" alt="Telemedicine" class="rounded-lg shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-gray-50 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-8 rounded-xl shadow-sm" data-aos="fade-up">
+                    <div class="text-blue-500 mb-4">
+                        <i data-feather="users" class="w-12 h-12 mx-auto"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">5,000+</h3>
+                    <p class="text-gray-600">Patients Served</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-blue-500 mb-4">
+                        <i data-feather="user-plus" class="w-12 h-12 mx-auto"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">50+</h3>
+                    <p class="text-gray-600">Specialist Doctors</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-blue-500 mb-4">
+                        <i data-feather="map-pin" class="w-12 h-12 mx-auto"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">25+</h3>
+                    <p class="text-gray-600">Villages Covered</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Telemedicine Services</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Bringing specialized healthcare to your doorstep through technology</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md transition duration-300" data-aos="fade-up">
+                    <div class="text-blue-500 mb-6">
+                        <i data-feather="video" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Video Consultations</h3>
+                    <p class="text-gray-600">Real-time video consultations with specialist doctors from the comfort of your home.</p>
+                </div>
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-blue-500 mb-6">
+                        <i data-feather="smartphone" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Mobile Health Clinics</h3>
+                    <p class="text-gray-600">Equipped vans with telemedicine facilities reaching remote villages in Nabha.</p>
+                </div>
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-blue-500 mb-6">
+                        <i data-feather="monitor" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Remote Diagnostics</h3>
+                    <p class="text-gray-600">Digital transmission of medical reports and images for expert diagnosis.</p>
+                </div>
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md transition duration-300" data-aos="fade-up">
+                    <div class="text-blue-500 mb-6">
+                        <i data-feather="clipboard" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">E-Prescriptions</h3>
+                    <p class="text-gray-600">Digital prescriptions sent directly to local pharmacies for easy access.</p>
+                </div>
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-blue-500 mb-6">
+                        <i data-feather="calendar" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Follow-up Care</h3>
+                    <p class="text-gray-600">Scheduled follow-ups to monitor chronic conditions and treatment progress.</p>
+                </div>
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-blue-500 mb-6">
+                        <i data-feather="book" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Health Education</h3>
+                    <p class="text-gray-600">Interactive sessions on preventive healthcare and wellness practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Simple steps to access quality healthcare</p>
+            </div>
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <img src="http://static.photos/technology/640x360/2" alt="Telemedicine process" class="rounded-lg shadow-xl">
+                </div>
+                <div class="md:w-1/2 md:pl-12" data-aos="fade-left">
+                    <div class="flex items-start mb-8">
+                        <div class="bg-blue-100 text-blue-600 rounded-full p-3 mr-4">
+                            <span class="font-bold text-xl">1</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Register at Local Center</h3>
+                            <p class="text-gray-600">Visit your nearest telemedicine center in Nabha with your health card.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start mb-8">
+                        <div class="bg-blue-100 text-blue-600 rounded-full p-3 mr-4">
+                            <span class="font-bold text-xl">2</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Connect with Specialist</h3>
+                            <p class="text-gray-600">Our staff will help you schedule a video consultation with the right specialist.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start mb-8">
+                        <div class="bg-blue-100 text-blue-600 rounded-full p-3 mr-4">
+                            <span class="font-bold text-xl">3</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Receive Diagnosis</h3>
+                            <p class="text-gray-600">The doctor will examine you virtually and provide a diagnosis.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 text-blue-600 rounded-full p-3 mr-4">
+                            <span class="font-bold text-xl">4</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Get Treatment</h3>
+                            <p class="text-gray-600">Receive e-prescription or referral if further treatment is needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Specialist Doctors</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Experienced professionals dedicated to rural healthcare</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="doctor-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300" data-aos="fade-up">
+                    <div class="overflow-hidden">
+                        <img src="http://static.photos/people/640x360/10" alt="Doctor" class="w-full h-64 object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Dr. Rajesh Kumar</h3>
+                        <p class="text-blue-600 mb-3">Cardiologist</p>
+                        <p class="text-gray-600 text-sm">15 years experience in treating heart conditions in rural populations.</p>
+                    </div>
+                </div>
+                <div class="doctor-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden">
+                        <img src="http://static.photos/people/640x360/11" alt="Doctor" class="w-full h-64 object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Dr. Priya Sharma</h3>
+                        <p class="text-blue-600 mb-3">Pediatrician</p>
+                        <p class="text-gray-600 text-sm">Specialized in child healthcare with focus on rural nutrition.</p>
+                    </div>
+                </div>
+                <div class="doctor-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden">
+                        <img src="http://static.photos/people/640x360/12" alt="Doctor" class="w-full h-64 object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Dr. Amit Singh</h3>
+                        <p class="text-blue-600 mb-3">General Physician</p>
+                        <p class="text-gray-600 text-sm">Expert in rural healthcare with 20 years of field experience.</p>
+                    </div>
+                </div>
+                <div class="doctor-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden">
+                        <img src="http://static.photos/people/640x360/13" alt="Doctor" class="w-full h-64 object-cover transition duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Dr. Neha Gupta</h3>
+                        <p class="text-blue-600 mb-3">Gynecologist</p>
+                        <p class="text-gray-600 text-sm">Specialized in women's health and maternal care.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12" data-aos="fade-up">
+                <button onclick="window.location.href='register.html'" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition">View All Doctors</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Patient Stories</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Hear from people we've helped in rural Nabha</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm" data-aos="fade-up">
+                    <div class="text-yellow-400 mb-4">
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Because of telemedicine, I didn't have to travel 50km to see a heart specialist. Dr. Kumar diagnosed my condition and saved my life."</p>
+                    <div class="flex items-center">
+                        <img src="http://static.photos/people/200x200/1" alt="Patient" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Harpal Singh</h4>
+                            <p class="text-gray-500 text-sm">Farmer, Village Kheri</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-yellow-400 mb-4">
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"My daughter got immediate care from a pediatrician when she had high fever at night. The mobile clinic reached us within an hour."</p>
+                    <div class="flex items-center">
+                        <img src="http://static.photos/people/200x200/2" alt="Patient" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Sunita Devi</h4>
+                            <p class="text-gray-500 text-sm">Mother, Village Bhunerheri</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-yellow-400 mb-4">
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                        <i data-feather="star" class="w-5 h-5 inline"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Regular follow-ups through telemedicine have helped me manage my diabetes better. I don't miss appointments anymore."</p>
+                    <div class="flex items-center">
+                        <img src="http://static.photos/people/200x200/3" alt="Patient" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800">Gurmeet Kaur</h4>
+                            <p class="text-gray-500 text-sm">Retired Teacher, Nabha</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 hero-bg text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6" data-aos="fade-up">Ready to Access Quality Healthcare?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">Join thousands of rural residents in Nabha who are getting specialist care through telemedicine.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4" data-aos="fade-up" data-aos-delay="200">
+                <button onclick="window.location.href='register.html'" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-medium hover:bg-blue-50 transition">Book Appointment</button>
+                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-blue-600 transition">Find a Center</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i data-feather="heart" class="text-blue-500 mr-2"></i>
+                        <span class="text-xl font-bold">RuralCare Connect</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Bridging healthcare gaps in rural Nabha through telemedicine technology.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i data-feather="linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="#doctors" class="text-gray-400 hover:text-white transition">Doctors</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition">About Us</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white transition">Login</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Video Consultations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Mobile Clinics</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Remote Diagnostics</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">E-Prescriptions</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Health Education</a></li>
+                    </ul>
+                </div>
+                <div id="contact">
+                    <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i data-feather="map-pin" class="mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">Main Road, Nabha, Punjab 147201</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="phone" class="mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="mail" class="mr-3 mt-1 text-blue-400"></i>
+                            <span class="text-gray-400">info@ruralcareconnect.org</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 RuralCare Connect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Vanta.js globe effect
+        VANTA.GLOBE({
+            el: "#vanta-globe",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x3b82f6,
+            backgroundColor: 0x38b6ff,
+            size: 0.8
+        });
+
+        // Initialize AOS and Feather Icons
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+    </script>
+</body>
+</html>
